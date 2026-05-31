@@ -1,29 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "@/components/home/Hero";
+import { BookingForm } from "@/components/home/BookingForm";
+import { Services } from "@/components/home/Services";
+import { Brands } from "@/components/home/Brands";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { Process } from "@/components/home/Process";
+import { Pricing } from "@/components/home/Pricing";
+import { Testimonials } from "@/components/home/Testimonials";
+import { ServiceAreas } from "@/components/home/ServiceAreas";
+import { Faq } from "@/components/home/Faq";
+import { CtaBand } from "@/components/home/CtaBand";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "KG Home Care — Washing Machine Repair & Service in Chennai" },
+      { name: "description", content: "Same-day washing machine repair, installation, and maintenance. Certified technicians, genuine parts, 30-day warranty. Book in seconds." },
+      { property: "og:title", content: "KG Home Care — Washing Machine Repair & Service in Chennai" },
+      { property: "og:description", content: "Same-day washing machine repair, installation, and maintenance. Certified technicians, genuine parts, 30-day warranty." },
+      { property: "og:url", content: "/" },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <BookingForm />
+      <Services />
+      <Brands />
+      <WhyChooseUs />
+      <Process />
+      <Pricing />
+      <Testimonials />
+      <ServiceAreas />
+      <Faq />
+      <CtaBand />
+    </>
   );
 }
