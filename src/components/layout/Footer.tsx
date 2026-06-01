@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Wrench, Phone, Mail, MapPin, Facebook, Instagram, Youtube, Twitter } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SITE, telHref, waHref } from "@/lib/site";
 
 export function Footer() {
@@ -15,7 +16,7 @@ export function Footer() {
           </Link>
           <p className="mt-4 text-sm text-primary-foreground/80 leading-relaxed">
             Trusted experts for washing machine repair, installation, and maintenance.
-            Doorstep service across Chennai with certified technicians and genuine spare parts.
+            Doorstep service in Pudukkottai & Tuticorin with certified technicians and genuine spare parts.
           </p>
           <div className="mt-5 flex gap-3">
             {[Facebook, Instagram, Youtube, Twitter].map((Icon, i) => (
@@ -50,9 +51,21 @@ export function Footer() {
         <div>
           <h4 className="font-semibold mb-4">Contact</h4>
           <ul className="space-y-3 text-sm text-primary-foreground/80">
-            <li className="flex gap-2"><Phone className="size-4 mt-0.5" /><a href={telHref}>{SITE.phoneDisplay}</a></li>
-            <li className="flex gap-2"><Mail className="size-4 mt-0.5" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li className="flex gap-2"><MapPin className="size-4 mt-0.5" />{SITE.address}</li>
+            <li className="flex gap-2"><Phone className="size-4 mt-0.5 shrink-0" /><a href={telHref}>{SITE.phoneDisplay}</a></li>
+            <li className="flex gap-2">
+              <WhatsAppIcon className="size-4 mt-0.5 shrink-0" />
+              <a href={waHref} target="_blank" rel="noopener">WhatsApp Chat</a>
+            </li>
+            <li className="flex gap-2"><Mail className="size-4 mt-0.5 shrink-0" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li className="flex gap-2">
+              <MapPin className="size-4 mt-0.5 shrink-0" />
+              <span>
+                {SITE.name}<br />
+                {SITE.address.line1}<br />
+                {SITE.address.line2}<br />
+                {SITE.address.city}, {SITE.address.region}
+              </span>
+            </li>
           </ul>
         </div>
       </div>

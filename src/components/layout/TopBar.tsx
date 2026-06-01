@@ -1,4 +1,5 @@
-import { Phone, MessageCircle, Clock, Zap } from "lucide-react";
+import { Phone, Clock, Zap } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { SITE, telHref, waHref } from "@/lib/site";
 
 export function TopBar() {
@@ -10,7 +11,7 @@ export function TopBar() {
             <Phone className="size-4" /> {SITE.phoneDisplay}
           </a>
           <a href={waHref} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-sky transition">
-            <MessageCircle className="size-4" /> WhatsApp
+            <WhatsAppIcon className="size-4" /> WhatsApp
           </a>
           <span className="flex items-center gap-2 opacity-90">
             <Clock className="size-4" /> {SITE.hours}

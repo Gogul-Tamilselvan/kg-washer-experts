@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { BookingForm } from "@/components/home/BookingForm";
-import { SITE, telHref, waHref } from "@/lib/site";
+import { SITE, telHref, waHref, mapEmbedSrc } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — KG Home Care" },
-      { name: "description", content: "Call, WhatsApp, or book online. KG Home Care washing machine service across Chennai." },
+      { name: "description", content: "Call, WhatsApp, or book online. KG Home Care washing machine service in Pudukkottai & Tuticorin." },
       { property: "og:title", content: "Contact — KG Home Care" },
       { property: "og:description", content: "Get in touch with KG Home Care for washing machine service." },
       { property: "og:url", content: "/contact" },
@@ -20,9 +21,9 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const items = [
     { icon: Phone, label: "Call", value: SITE.phoneDisplay, href: telHref },
-    { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: waHref },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with us", href: waHref },
     { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-    { icon: MapPin, label: "Address", value: SITE.address },
+    { icon: MapPin, label: "Address", value: `${SITE.address.line1}, ${SITE.address.line2}, ${SITE.address.city}` },
     { icon: Clock, label: "Hours", value: SITE.hours },
   ];
   return (
@@ -39,9 +40,11 @@ function ContactPage() {
             <a
               key={it.label}
               href={it.href || "#"}
+              target={it.href?.startsWith("http") ? "_blank" : undefined}
+              rel={it.href?.startsWith("http") ? "noopener" : undefined}
               className="flex items-start gap-4 rounded-2xl bg-card border border-border p-6 shadow-soft hover:shadow-premium transition-all"
             >
-              <div className="size-12 grid place-items-center rounded-xl bg-gradient-cta text-primary-foreground">
+              <div className={`size-12 grid place-items-center rounded-xl text-white ${it.label === "WhatsApp" ? "bg-whatsapp" : "bg-gradient-cta text-primary-foreground"}`}>
                 <it.icon className="size-5" />
               </div>
               <div>
@@ -56,8 +59,8 @@ function ContactPage() {
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-6 rounded-3xl overflow-hidden border border-border shadow-soft h-[420px]">
           <iframe
-            title="Location"
-            src="https://www.google.com/maps?q=Chennai&output=embed"
+            title="KG Home Care Location"
+            src={mapEmbedSrc}
             className="w-full h-full"
             loading="lazy"
           />
