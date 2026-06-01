@@ -6,7 +6,7 @@ export const Route = createFileRoute("/brands")({
   head: () => ({
     meta: [
       { title: "Brands We Service — KG Home Care" },
-      { name: "description", content: "Expert washing machine service for LG, Samsung, IFB, Whirlpool, Bosch, Panasonic, Haier, Godrej, Onida, and Electrolux." },
+      { name: "description", content: "Authorized-grade washing machine service for IFB, LG, Samsung, Bosch, Whirlpool, plus Panasonic, Haier, Godrej, Onida, and Electrolux." },
       { property: "og:title", content: "Brands We Service — KG Home Care" },
       { property: "og:description", content: "All major washing machine brands serviced by certified technicians." },
       { property: "og:url", content: "/brands" },

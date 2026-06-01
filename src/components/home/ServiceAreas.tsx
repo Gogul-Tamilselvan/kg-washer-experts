@@ -1,13 +1,14 @@
 import { MapPin } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
+import { mapEmbedSrc } from "@/lib/site";
 
-const areas = ["Chennai", "Tambaram", "Velachery", "Anna Nagar", "Porur", "Avadi", "Ambattur", "Adyar", "T. Nagar", "OMR", "Mylapore", "Guindy"];
+const areas = ["Pudukkottai", "Tuticorin", "Thoothukudi", "Kovilpatti", "Tirunelveli", "Ettayapuram", "Srivaikuntam", "Sathankulam", "Tiruchendur", "Vilathikulam", "Ottapidaram", "Kayathar"];
 
 export function ServiceAreas() {
   return (
     <section className="py-20 md:py-28 bg-secondary">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader eyebrow="Service Areas" title="Doorstep Service Across Chennai" sub="We cover every corner of the city — same-day visits available." />
+        <SectionHeader eyebrow="Service Areas" title="Doorstep Service in Pudukkottai & Tuticorin" sub="We cover every corner of the region — same-day visits available." />
         <div className="mt-12 grid lg:grid-cols-2 gap-8 items-stretch">
           <div className="rounded-3xl bg-card border border-border p-8 shadow-soft">
             <div className="flex flex-wrap gap-3">
@@ -24,7 +25,7 @@ export function ServiceAreas() {
           <div className="rounded-3xl overflow-hidden border border-border shadow-soft min-h-[320px]">
             <iframe
               title="KG Home Care Service Area"
-              src="https://www.google.com/maps?q=Chennai&output=embed"
+              src={mapEmbedSrc}
               className="w-full h-full min-h-[320px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

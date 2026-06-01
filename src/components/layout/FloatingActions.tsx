@@ -1,4 +1,5 @@
-import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
+import { Phone, CalendarCheck } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { telHref, waHref } from "@/lib/site";
 
 export function FloatingActions() {
@@ -8,10 +9,11 @@ export function FloatingActions() {
         href={waHref}
         target="_blank"
         rel="noopener"
-        aria-label="WhatsApp"
-        className="size-14 grid place-items-center rounded-full bg-whatsapp text-white shadow-premium hover:scale-110 transition"
+        aria-label="Chat on WhatsApp"
+        className="relative size-14 grid place-items-center rounded-full bg-whatsapp text-white shadow-premium hover:scale-110 transition"
       >
-        <MessageCircle className="size-6" />
+        <span className="absolute inset-0 rounded-full bg-whatsapp animate-ping opacity-30" />
+        <WhatsAppIcon className="size-7 relative" />
       </a>
       <a
         href={telHref}
